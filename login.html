@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<body style="font-family:sans-serif;text-align:center;padding:40px"><h2>Dominó 3D</h2><button id=b style="font-size:20px;padding:14px">Entrar com o Google</button><p id=m></p>
+<script src=https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js></script><script src=https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js></script><script src=config.js></script>
+<script>firebase.initializeApp(CFG);b.onclick=()=>firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider).then(r=>{const u='domino3d://auth#t='+r.credential.idToken+'&s='+encodeURIComponent(new URLSearchParams(location.search).get('s'));m.innerHTML='<a style="font-size:24px">Voltar para o jogo</a>';m.firstChild.href=u;b.hidden=true}).catch(e=>m.textContent=e.code)</script>
