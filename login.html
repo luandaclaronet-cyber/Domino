@@ -1,10 +1,10 @@
 <!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <body style="font-family:sans-serif;text-align:center;padding:40px;background:#0a1028;color:#fff"><h2>Dominó 3D</h2><p id=m>Abrindo…</p><div id=x></div>
-<script src=config.js></script>
+<script>document.write('<script src="config.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 const h=new URLSearchParams(location.hash.slice(1)),s=new URLSearchParams(location.search).get('s');
 function back(t,st){const u='domino3d://auth#t='+t+'&s='+encodeURIComponent(st);m.textContent='Voltando para o jogo…';x.innerHTML='<a style="color:#ffc65c;font-size:22px">Voltar para o jogo</a>';x.firstChild.href=u;location.replace(u)}
 if(h.get('id_token')){const t=h.get('id_token'),st=h.get('state');history.replaceState(null,'',location.pathname);back(t,st)}
 else if(window.CLIENT_ID&&s){location.replace('https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:CLIENT_ID,redirect_uri:location.origin+location.pathname,response_type:'id_token',scope:'openid email profile',nonce:s,state:s,prompt:'select_account'}))}
-else m.textContent=h.get('error')||'Falta o CLIENT_ID no config.js, ou abra o login pelo jogo.';
+else m.textContent=h.get('error')||(window.CLIENT_ID?'O CLIENT_ID está certo, mas o link chegou sem o código do jogo (?s=).':'O config.js carregado não tem o CLIENT_ID.');
 </script>
